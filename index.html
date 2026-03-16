@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聲音互動範例總覽</title>
+  <!-- Google Fonts：思源黑體（Noto Sans TC） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --text-main: #1f2933;
+      --text-sub: #6b7280;
+      --card-radius: 18px;
+      --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        system-ui, sans-serif;
+      background: #020617;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      color: #d1d5db;
+      font-size: 11px;
+      font-weight: 500;
+      width: fit-content;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.5vw, 40px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f9fafb;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #e5e7eb;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .scroll-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 8px;
+    }
+
+    .scroll-hint-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #9ca3af;
+      opacity: 0.6;
+    }
+
+    main {
+      padding-top: 10px;
+    }
+
+    .card-row {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      background: #f9fafb;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 150px;
+      transform-origin: center left;
+      transform: translateY(0) scale(0.97);
+      transition:
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.28s ease,
+        background 0.35s ease,
+        filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      background: radial-gradient(circle at top left, #ffffff, transparent 60%);
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85);
+    }
+
+    .card:active {
+      transform: translateY(-1px) scale(0.993);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.5;
+      z-index: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      z-index: 1;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f3f4f6;
+      color: #4b5563;
+      backdrop-filter: blur(6px);
+    }
+
+    .enter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #f9fafb;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #111827;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.7);
+    }
+
+    .enter-link span.icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-size: 10px;
+    }
+
+    .enter-link:hover {
+      background: #111827;
+      color: #f9fafb;
+    }
+
+    .enter-link:hover span.icon {
+      background: #f9fafb;
+      color: #111827;
+    }
+
+    /* 統一黑底白卡、清楚文字配色 */
+
+    @media (max-width: 768px) {
+      .page {
+        padding: 26px 16px 40px;
+        gap: 18px;
+      }
+
+      .card {
+        padding: 16px 15px 14px;
+        min-height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="badge">
+        <span>Sound Interactive Lab</span>
+      </div>
+      <h1>聲音互動範例入口</h1>
+      <p class="subtitle">
+        這裡是所有聲音互動小實驗的入口。每一張卡片代表一個 HTML 範例，點擊即可進入對應的互動頁面，實際體驗各種聲音控制與視覺反應的組合。
+      </p>
+      <div class="scroll-hint">
+        <span class="scroll-hint-dot"></span>
+        <span>使用滑鼠或觸控上下滑動瀏覽範例</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="card-row">
+        <!-- sound1-1 -->
+        <a class="card" href="sound1-1.html">
+          <div class="card-header">
+            <div class="card-title">Sound 1‑1</div>
+            <span class="card-tag">基礎互動</span>
+          </div>
+          <div class="card-body">
+            以最簡單的操作方式體驗聲音互動，適合作為了解整個系列架構與技術的起點。
+          </div>
+          <div class="card-footer">
+            <span class="pill">點擊卡片進入範例頁</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound1-2 -->
+        <a class="card" href="sound1-2.html">
+          <div class="card-header">
+            <div class="card-title">Sound 1‑2</div>
+            <span class="card-tag">變化互動</span>
+          </div>
+          <div class="card-body">
+            在基礎操作上加入更多狀態或視覺反饋，感受聲音與畫面之間更豐富的連結。
+          </div>
+          <div class="card-footer">
+            <span class="pill">滑鼠／點擊觸發不同效果</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound1-3 -->
+        <a class="card" href="sound1-3.html">
+          <div class="card-header">
+            <div class="card-title">Sound 1‑3</div>
+            <span class="card-tag">節奏實驗</span>
+          </div>
+          <div class="card-body">
+            嘗試改變節奏或節拍的參數設定，觀察不同節奏如何影響整體互動的感受。
+          </div>
+          <div class="card-footer">
+            <span class="pill">適合配合耳機細聽差異</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound1-4 -->
+        <a class="card" href="sound1-4.html">
+          <div class="card-header">
+            <div class="card-title">Sound 1‑4</div>
+            <span class="card-tag">視覺搭配</span>
+          </div>
+          <div class="card-body">
+            聲音播放同時搭配畫面元素的改變，觀察聽覺與視覺同步呈現的效果。
+          </div>
+          <div class="card-footer">
+            <span class="pill">聲音驅動畫面變化</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound2-1 -->
+        <a class="card" href="sound2-1.html">
+          <div class="card-header">
+            <div class="card-title">Sound 2‑1</div>
+            <span class="card-tag">滑鼠控制</span>
+          </div>
+          <div class="card-body">
+            透過滑鼠位置或移動控制聲音參數，例如音量、音高或濾波強度，建立更直接的操作感。
+          </div>
+          <div class="card-footer">
+            <span class="pill">試著在畫面上移動滑鼠</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound2-2 -->
+        <a class="card" href="sound2-2.html">
+          <div class="card-header">
+            <div class="card-title">Sound 2‑2</div>
+            <span class="card-tag">拖曳／連續控制</span>
+          </div>
+          <div class="card-body">
+            嘗試更連續的參數變化方式，例如拖曳或持續移動，體驗更平滑的聲音變化。
+          </div>
+          <div class="card-footer">
+            <span class="pill">觀察聲音隨軌跡連續變化</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound3-1 -->
+        <a class="card" href="sound3-1.html">
+          <div class="card-header">
+            <div class="card-title">Sound 3‑1</div>
+            <span class="card-tag">鍵盤互動</span>
+          </div>
+          <div class="card-body">
+            使用鍵盤按鍵觸發或切換聲音，適合作為簡易音階或節拍器的互動實驗。
+          </div>
+          <div class="card-footer">
+            <span class="pill">試按不同鍵觀察反應</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound3-2 -->
+        <a class="card" href="sound3-2.html">
+          <div class="card-header">
+            <div class="card-title">Sound 3‑2</div>
+            <span class="card-tag">多鍵組合</span>
+          </div>
+          <div class="card-body">
+            體驗同時按下多個鍵或不同順序所產生的變化，適合探索節奏與組合的可能性。
+          </div>
+          <div class="card-footer">
+            <span class="pill">嘗試不同鍵盤組合</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound3-3 -->
+        <a class="card" href="sound3-3.html">
+          <div class="card-header">
+            <div class="card-title">Sound 3‑3</div>
+            <span class="card-tag">節奏設計</span>
+          </div>
+          <div class="card-body">
+            進一步強調節奏與重音的變化，適合觀察節奏設計如何影響聽覺重心。
+          </div>
+          <div class="card-footer">
+            <span class="pill">節奏感較明顯的範例</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound3-4 -->
+        <a class="card" href="sound3-4.html">
+          <div class="card-header">
+            <div class="card-title">Sound 3‑4</div>
+            <span class="card-tag">模式切換</span>
+          </div>
+          <div class="card-body">
+            透過不同狀態或模式切換，呈現同一組聲音素材在多種邏輯下的表現方式。
+          </div>
+          <div class="card-footer">
+            <span class="pill">觀察不同模式差異</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound3-5 -->
+        <a class="card" href="sound3-5.html">
+          <div class="card-header">
+            <div class="card-title">Sound 3‑5</div>
+            <span class="card-tag">進階鍵盤互動</span>
+          </div>
+          <div class="card-body">
+            更複雜的鍵盤互動設計，可能包含長按、連打或特殊鍵位的搭配運用。
+          </div>
+          <div class="card-footer">
+            <span class="pill">適合做表演性互動嘗試</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound4-1 -->
+        <a class="card" href="sound4-1.html">
+          <div class="card-header">
+            <div class="card-title">Sound 4‑1</div>
+            <span class="card-tag">視覺節奏</span>
+          </div>
+          <div class="card-body">
+            將節奏資訊轉換為視覺元素的節奏，例如閃爍、縮放或移動，讓聽覺與視覺同步律動。
+          </div>
+          <div class="card-footer">
+            <span class="pill">聲音與畫面強烈對應</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound4-2 -->
+        <a class="card" href="sound4-2.html">
+          <div class="card-header">
+            <div class="card-title">Sound 4‑2</div>
+            <span class="card-tag">圖形反應</span>
+          </div>
+          <div class="card-body">
+            利用圖形或色塊對聲音做回應，適合觀察不同頻率或強度如何對應到畫面變化。
+          </div>
+          <div class="card-footer">
+            <span class="pill">聲音驅動圖形動態</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound5-1 -->
+        <a class="card" href="sound5-1.html">
+          <div class="card-header">
+            <div class="card-title">Sound 5‑1</div>
+            <span class="card-tag">綜合互動</span>
+          </div>
+          <div class="card-body">
+            結合多種輸入方式與聲音效果，呈現較完整的互動情境，適合作為應用範例參考。
+          </div>
+          <div class="card-footer">
+            <span class="pill">多種操作方式可嘗試</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- sound5-2 -->
+        <a class="card" href="sound5-2.html">
+          <div class="card-header">
+            <div class="card-title">Sound 5‑2</div>
+            <span class="card-tag">進階作品</span>
+          </div>
+          <div class="card-body">
+            作為本系列較進階的整合示範，可以觀察前面實驗如何被組合成更完整的互動作品。
+          </div>
+          <div class="card-footer">
+            <span class="pill">推薦最後再體驗的範例</span>
+            <span class="enter-link">
+              <span>進入</span>
+              <span class="icon">▶</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
+
